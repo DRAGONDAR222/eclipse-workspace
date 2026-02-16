@@ -9,11 +9,11 @@ public class ReportService {
 	@Autowired
 	private CalcolatriceDAO dao;
 	
-	public void getOccorenza(String operazione) {
-		dao.getOccorrenze(operazione);
+	public Integer getOccorenza(String operazione) {
+		return dao.getOccorrenze(operazione);
 	}
 
-	public void getTutteOccorenze() {
-		dao.getTotaleOccorrenze();
+	public Integer getTutteOccorenze() {
+		return dao.getTotaleOccorrenze();
 	}
 }

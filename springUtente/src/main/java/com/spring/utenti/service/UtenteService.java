@@ -16,9 +16,9 @@ public class UtenteService {
 	@Autowired
 	private DAOUtenteMappa dao;
 		
-	public boolean registra(Utente utente) {
+	public void registra(Utente utente) {
 //		System.out.println("registrazione effettuata " + utente);
-		return dao.insert(utente);
+		dao.insert(utente);
 	}
 	
 	public Utente cercaPerID(int idUtente) {

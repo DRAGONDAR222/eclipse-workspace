@@ -21,33 +21,32 @@ public class CalcolatriceController {
 
     
     @GetMapping("/somma")
-    public void somma(@RequestParam double a, @RequestParam double b) {
-        operazioniService.somma(a, b);
+    public Double somma(@RequestParam double a, @RequestParam double b) {
+       return operazioniService.somma(a, b);
     }
 
     @GetMapping("/sottrai")
-    public void sottrai(@RequestParam double a, @RequestParam double b) {
-        operazioniService.sottrai(a, b);
+    public Double sottrai(@RequestParam double a, @RequestParam double b) {
+        return operazioniService.sottrai(a, b);
     }
 
     @GetMapping("/moltiplica")
-    public void moltiplica(@RequestParam double a, @RequestParam double b) {
-        operazioniService.moltiplica(a, b);
+    public Double moltiplica(@RequestParam double a, @RequestParam double b) {
+        return operazioniService.moltiplica(a, b);
     }
 
     @GetMapping("/dividi")
-    public void dividi(@RequestParam double a, @RequestParam double b) {
-        operazioniService.dividi(a, b);
+    public Double dividi(@RequestParam double a, @RequestParam double b) {
+        return operazioniService.dividi(a, b);
     }
-
     
     @GetMapping("/occorrenza/{operazione}")
-    public void getOccorrenza(@PathVariable String operazione) {
-        reportService.getOccorenza(operazione); 
+    public Integer getOccorrenza(@PathVariable String operazione) {
+    	return reportService.getOccorenza(operazione); 
     }
 
     @GetMapping("/occorrenze/totale")
-    public void getTotaleOccorrenze() {
-        reportService.getTutteOccorenze(); 
+    public Integer getTotaleOccorrenze() {
+        return reportService.getTutteOccorenze();
     }
 }

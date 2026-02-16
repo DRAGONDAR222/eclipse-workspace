@@ -23,26 +23,26 @@ public class CalcolatriceDAO {
         occorrenze.put(operazione, occorrenze.getOrDefault(operazione, 0) + 1);
     }
 
-    public void getOccorrenze(String operazione) {
-        System.out.println(operazione + ": " + occorrenze.getOrDefault(operazione, 0)); 
+    public Integer getOccorrenze(String operazione) {
+        return  occorrenze.getOrDefault(operazione, 0); 
     }
 
-    public void getTotaleOccorrenze() {
-        System.out.println("all: " + occorrenze.values().stream().reduce(0, Integer::sum));
+    public Integer getTotaleOccorrenze() {
+        return occorrenze.values().stream().reduce(0, Integer::sum);
     }
 	    
-    public void eseguiOperazione(double a, double b, String operazione) throws ArithmeticException {
+    public Double eseguiOperazione(double a, double b, String operazione) throws ArithmeticException {
         switch (operazione.toLowerCase()) {
             case "somma":
-                 Calcolatrice.somma(a, b);
+                 return Calcolatrice.somma(a, b);
             case "sottrazione":
-            	Calcolatrice.sottrai(a, b);
+            	return Calcolatrice.sottrai(a, b);
             case "moltiplicazione":
-            	Calcolatrice.moltiplica(a, b);
+            	return Calcolatrice.moltiplica(a, b);
             case "divisione":
-            	Calcolatrice.dividi(a, b);
+            	return Calcolatrice.dividi(a, b);
             default:
-                throw new IllegalArgumentException("Operazione non valida: " + operazione);
+                throw new ArithmeticException("Operazione non valida: " + operazione);
         }
     }
 }

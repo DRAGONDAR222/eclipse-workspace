@@ -6,24 +6,26 @@ import org.springframework.stereotype.Component;
 public class Calcolatrice {
 
 	
-	public static void somma(double a, double b) {
-		System.out.println("somma " + (a + b)); 
+	public static Double somma(double a, double b) {
+		return (a + b); 
 	}
 	
-	public static void sottrai(double a, double b) {
-		System.out.println("sottrazione " + (a - b));
+	public static Double sottrai(double a, double b) {
+		return (a - b);
 	}
 	
-	public static void moltiplica(double a, double b) {
-		System.out.println("moltiplicazione " + (a * b));
+	public static Double moltiplica(double a, double b) {
+		return (a * b);
 	}
 	
-	public static void dividi(double a, double b) {
+	public static Double dividi(double a, double b) {
+		Double result = null;
 		try{
-		System.out.println("divisione " + (a / b));
+		  result = (a / b);
 		} catch(Exception e) {
-			System.out.println("la divisione non è possibile");
+			e.getMessage();
 		}
+		return result;
 	}
 	
 }

@@ -11,7 +11,11 @@ import com.spring.rubrica.entities.RubricaDTO;
 public class DTOConverter {
 
 	public static Rubrica daDtoAdEntity(RubricaDTO r) {
-		return new Rubrica(r.getId(),r.getNome(),r.getAnno(),DTOConverter.daSetDtoASetEntity(r.getLista()));
+	    Rubrica rubrica = new Rubrica(r.getId(), r.getNome(), r.getAnno());
+	    if (r.getLista() != null) {
+	        rubrica.setLista(DTOConverter.daSetDtoASetEntity(r.getLista()));
+	    }
+	    return rubrica;
 	}
 	
 	public static RubricaDTO daEntityADto(Rubrica r) {

@@ -11,16 +11,16 @@ public class OperazioniService {
 	@Autowired
 	private CalcolatriceDAO dao;
 
-	public void somma(double a, double b) {
-		dao.eseguiOperazione(a, b, "somma");
+	public Double somma(double a, double b) {
+		return dao.eseguiOperazione(a, b, "somma");
 	}
-	public void sottrai(double a, double b) {
-		dao.eseguiOperazione(a, b, "sottrazione");
+	public Double sottrai(double a, double b) {
+		return dao.eseguiOperazione(a, b, "sottrazione");
 	}
-	public void moltiplica(double a, double b) {
-		dao.eseguiOperazione(a, b, "moltiplicazione");
+	public Double moltiplica(double a, double b) {
+		return dao.eseguiOperazione(a, b, "moltiplicazione");
 	}
-	public void dividi(double a, double b) {
-		dao.eseguiOperazione(a, b, "divisione");
+	public Double dividi(double a, double b) {
+		return dao.eseguiOperazione(a, b, "divisione");
 	}
 }

@@ -7,6 +7,8 @@ import
 java.util.Map
 ;
 
+import javax.management.RuntimeErrorException;
+
 import org.springframework.stereotype.Repository;
 
 import com.spring.utenti.entity.Utente;
@@ -16,24 +18,35 @@ public class DAOUtenteMappa {
 
 	private Map<Integer, Utente> mappa = new HashMap<>();
 
-	public boolean insert(Utente utente) {
+	public void insert(Utente utente) {
 		if(mappa.containsKey(utente.getIdUtente()))
-			return false;
-		
+			throw new RuntimeException("untente non inseribile");
+		else {
 		mappa.put(utente.getIdUtente(), utente);
-		return true;
+		}
 
 	}
 	public List<Utente> selectAll(){
+		if(mappa.values() == null || mappa.values().isEmpty()) {
+			throw new RuntimeException("Non ci sono valori");
+		}
 		return new ArrayList<>(mappa.values());
 	}
 
 	public Utente selectById(Integer idUtente) {
-		return mappa.get(idUtente);
+		if(mappa.get(idUtente) == null) {
+			throw new RuntimeException("utente non esistente");
+		} else {
+			return mappa.get(idUtente);
+		}
 	}
 	
 	public Utente delete(Integer idUtente) {
 		Utente utente = mappa.remove(idUtente);
-		return utente;
+		if (utente == null) {
+			throw new RuntimeException("Utente non esistente");
+		} else {
+			return utente;	
+		}
 	}
 } 
