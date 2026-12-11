@@ -1,4 +1,8 @@
 .metadata/
 
+# Eclipse / Java build output
+**/bin/
+*.class
+
 # Maven
 **/target/
