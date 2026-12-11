@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import org.springframework.stereotype.Repository;
 
 import com.spring.ecommerce.entity.Product;
+import com.spring.ecommerce.exception.DuplicateProductException;
+import com.spring.ecommerce.exception.InvalidProductException;
 
 @Repository
 public class ProductDAO implements InterfaceProductDAO {
@@ -25,6 +27,21 @@ public class ProductDAO implements InterfaceProductDAO {
     @Override
     public Product findById(Integer id) {
         return products.get(id);
+    }
+
+    @Override
+    public Product insert(Product product) {
+        if (product == null) throw new InvalidProductException("Product cannot be null");
+        if (product.getId() == null) throw new InvalidProductException("Product ID cannot be null");
+        if (products.containsKey(product.getId()))
+            throw new DuplicateProductException("Product ID " + product.getId() + " already exists");
+        products.put(product.getId(), product);
+        return product;
+    }
+
+    @Override
+    public Product delete(Integer id) {
+        return products.remove(id);
     }
 
     @Override

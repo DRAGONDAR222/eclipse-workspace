@@ -3,13 +3,14 @@ package com.spring.ecommerce.service;
 import java.util.List;
 
 import com.spring.ecommerce.entity.Order;
+import com.spring.ecommerce.entity.OrderCreateRequestDTO;
 import com.spring.ecommerce.entity.OrderStatus;
 
 
 public interface InterfaceOrderService {
 	
 
-	public abstract void create(Order order);
+	public abstract Order create(OrderCreateRequestDTO dto);
 	
 	
 	public abstract void confirmOrder(Integer orderId);

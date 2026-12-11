@@ -11,26 +11,17 @@ import org.springframework.web.bind.annotation.*;
 import com.spring.ecommerce.entity.*;
 import com.spring.ecommerce.service.DTOConverter;
 import com.spring.ecommerce.service.InterfaceOrderService;
-import com.spring.ecommerce.service.OrderService;
 
 @RestController
 @RequestMapping("/orders")
 public class EcommerceController {
 
-    private final OrderService orderService_1;
-
     @Autowired
     private InterfaceOrderService orderService;
 
-    EcommerceController(OrderService orderService_1) {
-        this.orderService_1 = orderService_1;
-    }
-
     @PostMapping(path = "/create",consumes = "application/json", produces = "application/json")
-    public ResponseEntity<OrderResponseDTO> createOrder(@RequestBody OrderDTO orderDto) {
-    	System.out.println("ciao");
-        Order order = DTOConverter.daDtoAEntity(orderDto);
-        orderService.create(order);
+    public ResponseEntity<OrderResponseDTO> createOrder(@RequestBody OrderCreateRequestDTO dto) {
+        Order order = orderService.create(dto);
         return new ResponseEntity<>(DTOConverter.daEntityAResponseDto(order), HttpStatus.CREATED);
     }
 

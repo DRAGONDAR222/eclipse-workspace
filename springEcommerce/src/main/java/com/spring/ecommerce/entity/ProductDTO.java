@@ -5,6 +5,8 @@ public class ProductDTO {
 	private String name;
 	private Double price;
 	private Integer stock;
+	public ProductDTO() {
+	}
 	public ProductDTO(Integer id, String name, Double price, Integer stock) {
 		super();
 		this.id = id;

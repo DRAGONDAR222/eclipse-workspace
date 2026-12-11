@@ -1,5 +1,6 @@
 package com.spring.ecommerce.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,7 +8,9 @@ import org.springframework.stereotype.Service;
 
 import com.spring.ecommerce.dao.InterfaceOrderDAO;
 import com.spring.ecommerce.dao.InterfaceProductDAO;
+import com.spring.ecommerce.entity.ItemRequest;
 import com.spring.ecommerce.entity.Order;
+import com.spring.ecommerce.entity.OrderCreateRequestDTO;
 import com.spring.ecommerce.entity.OrderItem;
 import com.spring.ecommerce.entity.OrderStatus;
 import com.spring.ecommerce.entity.Product;
@@ -24,14 +27,18 @@ public class OrderService implements InterfaceOrderService {
 	private InterfaceOrderDAO ordDao;
 	
 	@Override
-	public void create(Order order) {
-	    for (OrderItem item : order.getOrderItemList()) {
-	        Product p = prodDao.findById(item.getProductid());
-	        if (p == null) throw new ProductNotFoundException("Product ID: " + item.getProductid() + " not found");
+	public Order create(OrderCreateRequestDTO dto) {
+	    List<OrderItem> items = new ArrayList<>();
+	    for (ItemRequest item : dto.getItems()) {
+	        Product p = prodDao.findById(item.getProductId());
+	        if (p == null) throw new ProductNotFoundException("Product ID: " + item.getProductId() + " not found");
 	        if (item.getQuantity() > p.getStock())
-	            throw new InsufficientStockException("Product ID: " + item.getProductid() + " not enough in stock");
+	            throw new InsufficientStockException("Product ID: " + item.getProductId() + " not enough in stock");
+	        items.add(new OrderItem(p.getId(), item.getQuantity(), p.getPrice()));
 	    }
-	    ordDao.update(order);
+	    Order order = new Order(null, items);
+	    ordDao.save(order);
+	    return order;
 	}
 
 	@Override
@@ -88,10 +95,8 @@ public class OrderService implements InterfaceOrderService {
 	            throw new InvalidOrderStateException("Cannot cancel a shipped order");
 
 	        case CONFIRMED:
-	            order.getOrderItemList().forEach(item -> {
-	                Product p = prodDao.findById(item.getProductid());
-	                if (p != null) p.setStock(p.getStock() + item.getQuantity());
-	            });
+	            order.getOrderItemList().forEach(item ->
+	                prodDao.incrementStock(item.getProductid(), item.getQuantity()));
 	            order.setStatus(OrderStatus.CANCELLED);
 	            break;
 
@@ -124,7 +129,7 @@ public class OrderService implements InterfaceOrderService {
 }
 
 //OrderService
-//├─ createOrder(OrderDTO dto)        → usa ProductDAO + OrderDAO
+//├─ create(OrderCreateRequestDTO dto) → usa ProductDAO + OrderDAO
 //├─ confirmOrder(Integer id)         → usa ProductDAO + OrderDAO
 //├─ shipOrder(Integer id)            → usa OrderDAO
 //├─ deliverOrder(Integer id)         → usa OrderDAO

@@ -11,13 +11,12 @@ public class OrderResponseDTO {
     private OrderStatus status;
     private Date createdAt;
 
-    public OrderResponseDTO(Integer id, List<OrderItemDTO> items, OrderStatus status) {
+    public OrderResponseDTO(Integer id, List<OrderItemDTO> items, Double totalAmount, OrderStatus status, Date createdAt) {
         this.id = id;
         this.items = items;
-        this.totalAmount = 0.0;
-        this.items.forEach(item -> this.totalAmount += item.getUnitPrice() * item.getQuantity());
+        this.totalAmount = totalAmount;
         this.status = status;
-        this.createdAt = new Date();
+        this.createdAt = createdAt;
     }
 
     public Integer getId() {
@@ -32,8 +31,6 @@ public class OrderResponseDTO {
     }
     public void setItems(List<OrderItemDTO> items) {
         this.items = items;
-        this.totalAmount = 0.0;
-        this.items.forEach(item -> this.totalAmount += item.getUnitPrice() * item.getQuantity());
     }
 
     public Double getTotalAmount() {

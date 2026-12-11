@@ -9,6 +9,12 @@ public interface InterfaceProductDAO {
 	   public abstract Product findById(Integer id);
 
 
+	    public abstract Product insert(Product product);
+
+
+	    public abstract Product delete(Integer id);
+
+
 	    public abstract void update(Product product);
 
 
